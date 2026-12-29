@@ -1,0 +1,315 @@
+[1mdiff --git a/css/style.css b/css/style.css[m
+[1mdeleted file mode 100644[m
+[1mindex c9e5b28..0000000[m
+[1m--- a/css/style.css[m
+[1m+++ /dev/null[m
+[36m@@ -1,290 +0,0 @@[m
+[31m-/* Configurações gerais */[m
+[31m-* {[m
+[31m-    margin: 0;[m
+[31m-    padding: 0;[m
+[31m-    box-sizing: border-box;[m
+[31m-}[m
+[31m-[m
+[31m-[m
+[31m-[m
+[31m-body {[m
+[31m-    color: #222;[m
+[31m-    --ff-body: 'DM Sans', sans-serif;[m
+[31m-    --ff-disp: 'DM Serif Display', serif;[m
+[31m-    --r: 6px;[m
+[31m-    --max: 1080px;[m
+[31m-}[m
+[31m-[m
+[31m-[m
+[31m-header {[m
+[31m-    display: flex;[m
+[31m-    justify-content: space-between;[m
+[31m-    align-items: center;[m
+[31m-    flex-wrap: wrap;[m
+[31m-    gap: 20px;[m
+[31m-    padding: 20px 7%;[m
+[31m-    background: #111;[m
+[31m-    color: white;[m
+[31m-}[m
+[31m-[m
+[31m-header span,[m
+[31m-h1 span {[m
+[31m-    color: white;[m
+[31m-}[m
+[31m-[m
+[31m-nav {[m
+[31m-    display: inline-flex;[m
+[31m-    gap: 40px;[m
+[31m-    flex-wrap: wrap;[m
+[31m-[m
+[31m-}[m
+[31m-[m
+[31m-[m
+[31m-header a:hover {[m
+[31m-    text-decoration: none;[m
+[31m-    color: gray;[m
+[31m-[m
+[31m-}[m
+[31m-[m
+[31m-[m
+[31m-header a,[m
+[31m-footer a {[m
+[31m-    color: white;[m
+[31m-    text-decoration: none;[m
+[31m-    /* tira o sublinhado */[m
+[31m-}[m
+[31m-[m
+[31m-/* Alinha a imagem e o texto horizontalmente */[m
+[31m-.marca-container {[m
+[31m-    display: flex;[m
+[31m-    align-items: center;[m
+[31m-    /* Centraliza verticalmente o texto com a imagem */[m
+[31m-    gap: 15px;[m
+[31m-    /* Adiciona um espaço entre a imagem e o texto */[m
+[31m-}[m
+[31m-[m
+[31m-/* Redimensiona a logo (ela está muito grande na imagem atual) */[m
+[31m-.logo-img {[m
+[31m-    height: 100px;[m
+[31m-}[m
+[31m-[m
+[31m-.logo-img {[m
+[31m-    mix-blend-mode: lighten;[m
+[31m-    /* Também pode testar com o valor 'lighten' */[m
+[31m-    width: 60px;[m
+[31m-[m
+[31m-}[m
+[31m-[m
+[31m-#video {[m
+[31m-    flex: 1;[m
+[31m-    /* Faz o vídeo dividir o espaço horizontalmente com o texto */[m
+[31m-    width: 100%;[m
+[31m-    max-width: 500px;[m
+[31m-    /* Define um limite para o vídeo não ficar gigante em telas grandes */[m
+[31m-    height: 500px;[m
+[31m-    object-fit: cover;[m
+[31m-    /* Muda de 'contain' para 'cover' para preencher a área sem deixar faixas pretas */[m
+[31m-    border-radius: 8px;[m
+[31m-}[m
+[31m-[m
+[31m-article img {[m
+[31m-    width: 100%;[m
+[31m-    height: auto;[m
+[31m-    /* <-- Mudança aqui */[m
+[31m-    border-radius: 5px;[m
+[31m-}[m
+[31m-[m
+[31m-.marca-texto {[m
+[31m-    font-weight: bold;[m
+[31m-    font-size: 2.0rem;[m
+[31m-    color: gray;[m
+[31m-}[m
+[31m-[m
+[31m-.hero-kicker {[m
+[31m-    font-size: .72rem;[m
+[31m-    font-weight: 500;[m
+[31m-    letter-spacing: .16em;[m
+[31m-    color: var(--txt-dim);[m
+[31m-    text-transform: uppercase;[m
+[31m-    border: 1px solid var(--border2);[m
+[31m-    padding: .3rem .9rem;[m
+[31m-    border-radius: 2rem;[m
+[31m-    display: inline-block;[m
+[31m-    margin-bottom: 1.5rem;[m
+[31m-}[m
+[31m-[m
+[31m-/* Banner */[m
+[31m-.banner {[m
+[31m-    display: flex;[m
+[31m-    justify-content: space-between;[m
+[31m-    align-items: center;[m
+[31m-    flex-wrap: wrap;[m
+[31m-    gap: 30px;[m
+[31m-    padding: 50px 7%;[m
+[31m-    background: #191919;[m
+[31m-    color: white;[m
+[31m-[m
+[31m-}[m
+[31m-[m
+[31m-.banner div {[m
+[31m-    flex: 1;[m
+[31m-}[m
+[31m-[m
+[31m-.banner img {[m
+[31m-    width: 40%;[m
+[31m-    min-width: 250px;[m
+[31m-    border-radius: 8px;[m
+[31m-}[m
+[31m-[m
+[31m-h1 {[m
+[31m-    font-size: 40px;[m
+[31m-    margin-bottom: 15px;[m
+[31m-}[m
+[31m-[m
+[31m-p {[m
+[31m-    margin: 12px 0;[m
+[31m-}[m
+[31m-[m
+[31m-[m
+[31m-why-inner {[m
+[31m-    display: grid;[m
+[31m-    grid-template-columns: 1fr 1fr;[m
+[31m-    gap: 5rem;[m
+[31m-    align-items: start;[m
+[31m-}[m
+[31m-[m
+[31m-.botao {[m
+[31m-    display: inline-block;[m
+[31m-    margin-top: 15px;[m
+[31m-    padding: 12px 20px;[m
+[31m-    background: rgb(41, 255, 3);[m
+[31m-    color: whitesmoke;[m
+[31m-    text-decoration: none;[m
+[31m-    border-radius: 5px;[m
+[31m-}[m
+[31m-[m
+[31m-.botao:hover {[m
+[31m-    background-color: rgb(41, 255, 3);[m
+[31m-    color: black;[m
+[31m-}[m
+[31m-[m
+[31m-/* Serviços e promoções */[m
+[31m-section:not(.banner) {[m
+[31m-    padding: 45px 7%;[m
+[31m-}[m
+[31m-[m
+[31m-section h2 {[m
+[31m-    text-align: center;[m
+[31m-    margin-bottom: 25px;[m
+[31m-}[m
+[31m-[m
+[31m-[m
+[31m-.cards {[m
+[31m-    display: flex;[m
+[31m-    justify-content: center;[m
+[31m-    flex-wrap: wrap;[m
+[31m-    gap: 50px;[m
+[31m-}[m
+[31m-[m
+[31m-article {[m
+[31m-    flex: 1 1 200px;[m
+[31m-    max-width: 250px;[m
+[31m-    padding: 12px;[m
+[31m-    border: 1px solid #ddd;[m
+[31m-    border-radius: 8px;[m
+[31m-    text-align: center;[m
+[31m-}[m
+[31m-[m
+[31m-article img {[m
+[31m-    width: 100%;[m
+[31m-    height: 150px;[m
+[31m-    object-fit: contain;[m
+[31m-    border-radius: 5px;[m
+[31m-}[m
+[31m-[m
+[31m-article h3 {[m
+[31m-    margin-top: 10px;[m
+[31m-}[m
+[31m-[m
+[31m-[m
+[31m-strong,[m
+[31m-article i {[m
+[31m-    color: #41e40f;[m
+[31m-}[m
+[31m-[m
+[31m-.titulo-horario {[m
+[31m-    background: linear-gradient(135deg, #222222, #000000);[m
+[31m-    padding: 40px 20px;[m
+[31m-    border-radius: 16px;[m
+[31m-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);[m
+[31m-    color: white;[m
+[31m-    margin-bottom: 40px;[m
+[31m-[m
+[31m-}[m
+[31m-[m
+[31m-.horario-linha {[m
+[31m-    display: flex;[m
+[31m-    justify-content: space-between;[m
+[31m-    padding: 12px 20px;[m
+[31m-    background-color: #f9f9f9;[m
+[31m-    color: #000000;[m
+[31m-    border-radius: 6px;[m
+[31m-    border-left: 4px solid #41e40f;[m
+[31m-}[m
+[31m-[m
+[31m-.horario-linha span:first-child {[m
+[31m-    font-weight: bold;[m
+[31m-}[m
+[31m-[m
+[31m-.horario-obs {[m
+[31m-    margin-top: 50px;[m
+[31m-    text-align: center;[m
+[31m-    font-size: 1.5em;[m
+[31m-    color: #666;[m
+[31m-}[m
+[31m-[m
+[31m-/* Rodapé */[m
+[31m-footer {[m
+[31m-    display: flex;[m
+[31m-    justify-content: space-between;[m
+[31m-    align-items: flex-start;[m
+[31m-    flex-wrap: wrap;[m
+[31m-    gap: 25px;[m
+[31m-    padding: 30px 7%;[m
+[31m-    background: #111;[m
+[31m-    color: white;[m
+[31m-}[m
+[31m-[m
+[31m-footer a {[m
+[31m-    margin-right: 12px;[m
+[31m-    font-size: 20px;[m
+[31m-}[m
+[31m-[m
+[31m-.direitos {[m
+[31m-    width: 100%;[m
+[31m-    border-top: 1px solid #444;[m
+[31m-    padding-top: 15px;[m
+[31m-}[m
+[31m-[m
+[31m-/* Celulares */[m
+[31m-@media (max-width: 600px) {[m
+[31m-[m
+[31m-    header,[m
+[31m-    .banner,[m
+[31m-    footer {[m
+[31m-        flex-direction: column;[m
+[31m-        text-align: center;[m
+[31m-    }[m
+[31m-[m
+[31m-    nav {[m
+[31m-        justify-content: center;[m
+[31m-    }[m
+[31m-[m
+[31m-    .banner img {[m
+[31m-        width: 100%;[m
+[31m-    }[m
+[31m-[m
+[31m-    h1 {[m
+[31m-        font-size: 30px;[m
+[31m-    }[m
+[31m-}[m
+\ No newline at end of file[m
+[1mdiff --git a/index.html b/index.html[m
+[1mindex 38415ff..e7c3e26 100644[m
+[1m--- a/index.html[m
+[1m+++ b/index.html[m
+[36m@@ -5,7 +5,7 @@[m
+   <meta charset="UTF-8">[m
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">[m
+   <title>www.ggstudio.com</title>[m
+[31m-  <link rel="stylesheet" href="css/style.css">[m
+[32m+[m[32m  <link rel="stylesheet" href="public/css/style.css">[m
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">[m
+ </head>[m
+ [m
+[1mdiff --git "a/wireframe/esbo\303\247o.webp" "b/wireframe/esbo\303\247o.webp"[m
+[1mdeleted file mode 100644[m
+[1mindex 8504ca0..0000000[m
+Binary files "a/wireframe/esbo\303\247o.webp" and /dev/null differ
+[1mdiff -
