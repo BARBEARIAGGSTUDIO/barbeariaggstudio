@@ -1,0 +1,218 @@
+<!--Novo dashboard do barbeiro├── .gitignore-->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard do Barbeiro - GG Studio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { background: #121212; color: #fff; }
+    .container { max-width: 1120px; margin: 30px auto; padding: 0 20px; }
+    .topo-painel {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 24px;
+    }
+    .resumo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .card-stat {
+      background: #1f1f1f;
+      padding: 20px;
+      border-radius: 10px;
+      border-left: 4px solid #41e40f;
+    }
+    .card-stat p { font-size: 1.6rem; font-weight: bold; color: #41e40f; margin-top: 8px; }
+    .tabela-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; background: #1f1f1f; border-radius: 10px; overflow: hidden; }
+    th, td { padding: 14px; text-align: left; border-bottom: 1px solid #333; }
+    th { background: #111; color: #41e40f; }
+    .badge { padding: 4px 10px; border-radius: 4px; font-size: 0.85rem; font-weight: bold; }
+    .PENDENTE { background: #d97706; color: #fff; }
+    .PAGO { background: #16a34a; color: #fff; }
+    .CONCLUIDO { background: #2563eb; color: #fff; }
+    .CANCELADO { background: #dc2626; color: #fff; }
+    .btn-acao {
+      padding: 6px 10px; border: none; border-radius: 4px; cursor: pointer;
+      margin-right: 4px; margin-bottom: 4px; font-size: 0.8rem; color: #fff; font-weight: bold;
+    }
+    .btn-pago { background: #16a34a; }
+    .btn-concluir { background: #2563eb; }
+    .btn-cancelar { background: #dc2626; }
+    .alerta-acesso {
+      background: #1f1f1f;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid #444;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="marca-container">
+      <img src="image/banner.png" alt="Logo GG Studio" class="logo-img">
+      <span class="marca-texto">GGSTUDIO · ADMIN</span>
+    </div>
+    <nav>
+      <a href="index.html">Ver Site</a>
+      <a href="agendar.html">Agendar</a>
+      <a href="#" onclick="sair()">Sair</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div id="areaSemAcesso" class="alerta-acesso" style="display:none;">
+      <h2>Acesso restrito ao barbeiro</h2>
+      <p id="motivoBloqueio" style="margin: 15px 0;">Faça login com uma conta de barbeiro para acessar o painel.</p>
+      <a href="login.html" class="botao">Ir para Login</a>
+    </div>
+
+    <div id="areaPainel" style="display:none;">
+      <div class="topo-painel">
+        <h2>Painel de Controle do Barbeiro</h2>
+        <span id="nomeBarbeiro" style="color:#41e40f; font-weight:bold;"></span>
+      </div>
+
+      <div class="resumo-grid">
+        <div class="card-stat">
+          <span>Total Recebido / Confirmado</span>
+          <p id="totalPago">R$ 0,00</p>
+        </div>
+        <div class="card-stat">
+          <span>Aguardando Pagamento</span>
+          <p id="totalPendente">R$ 0,00</p>
+        </div>
+        <div class="card-stat">
+          <span>Agendamentos Pagos</span>
+          <p id="qtdPagos">0</p>
+        </div>
+        <div class="card-stat">
+          <span>Agendamentos Pendentes</span>
+          <p id="qtdPendentes">0</p>
+        </div>
+      </div>
+
+      <div class="tabela-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data / Hora</th>
+              <th>Cliente</th>
+              <th>Serviço</th>
+              <th>Valor</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaAgendamentos"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const token = localStorage.getItem('ggstudio_token');
+    const usuario = JSON.parse(localStorage.getItem('ggstudio_usuario') || 'null');
+    const areaSemAcesso = document.getElementById('areaSemAcesso');
+    const areaPainel = document.getElementById('areaPainel');
+    const motivoBloqueio = document.getElementById('motivoBloqueio');
+
+    function sair() {
+      localStorage.removeItem('ggstudio_token');
+      localStorage.removeItem('ggstudio_usuario');
+      window.location.href = 'login.html';
+    }
+
+    function mostrarBloqueio(texto) {
+      areaPainel.style.display = 'none';
+      areaSemAcesso.style.display = 'block';
+      motivoBloqueio.textContent = texto;
+    }
+
+    async function carregarDashboard() {
+      if (!token || !usuario) {
+        mostrarBloqueio('Você precisa estar logado como barbeiro para acessar este painel.');
+        return;
+      }
+
+      if (usuario.role !== 'BARBEIRO') {
+        mostrarBloqueio(`A conta "${usuario.nome}" não tem permissão de BARBEIRO.`);
+        return;
+      }
+
+      document.getElementById('nomeBarbeiro').textContent = `Barbeiro: ${usuario.nome}`;
+
+      const res = await fetch('/api/admin/agendamentos', {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+
+      if (!res.ok) {
+        const erroDados = await res.json().catch(() => ({}));
+        mostrarBloqueio(erroDados.erro || 'Sessão inválida ou sem permissão.');
+        return;
+      }
+
+      areaSemAcesso.style.display = 'none';
+      areaPainel.style.display = 'block';
+
+      const { resumo, agendamentos } = await res.json();
+
+      document.getElementById('totalPago').textContent = `R$ ${Number(resumo.total_pago).toFixed(2)}`;
+      document.getElementById('totalPendente').textContent = `R$ ${Number(resumo.total_pendente).toFixed(2)}`;
+      document.getElementById('qtdPagos').textContent = resumo.qtd_pagos;
+      document.getElementById('qtdPendentes').textContent = resumo.qtd_pendentes;
+
+      const tbody = document.getElementById('tabelaAgendamentos');
+      tbody.innerHTML = agendamentos.map(a => {
+        const dataFormatada = new Date(a.data_hora).toLocaleString('pt-BR', {
+          dateStyle: 'short', timeStyle: 'short'
+        });
+        const telLimpo = String(a.cliente_whatsapp || '').replace(/\D/g, '');
+        return `
+          <tr>
+            <td>${dataFormatada}</td>
+            <td>
+              ${a.cliente_nome}<br>
+              <a style="color:#41e40f; font-size:0.85rem;" target="_blank"
+                 href="https://wa.me/55${telLimpo}">
+                ${a.cliente_whatsapp}
+              </a>
+            </td>
+            <td>${a.servico_nome}</td>
+            <td>R$ ${Number(a.valor_total).toFixed(2)}</td>
+            <td><span class="badge ${a.status_pagamento}">${a.status_pagamento}</span></td>
+            <td>
+              <button class="btn-acao btn-pago" onclick="mudarStatus(${a.id}, 'PAGO')">Pago</button>
+              <button class="btn-acao btn-concluir" onclick="mudarStatus(${a.id}, 'CONCLUIDO')">Concluir</button>
+              <button class="btn-acao btn-cancelar" onclick="mudarStatus(${a.id}, 'CANCELADO')">Cancelar</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function mudarStatus(id, status_pagamento) {
+      await fetch(`/api/admin/agendamentos/${id}/status`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({ status_pagamento })
+      });
+      carregarDashboard();
+    }
+
+    carregarDashboard();
+  </script>
+</body>
+</html>
